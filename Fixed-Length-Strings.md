@@ -7,4 +7,8 @@ If the string exceeds this maximum short string length the content of the string
 
 ### Our solution
 
+We created a new data type called `FixedString`. It stores a string as a sequence of chars. In order to insert FixedStrings into a dictionary column, we introduced a wrapper (namely `ValueVector`) for `pmr_vector`. A ValueVector distinguishes between regular C++ data types (such as `float`, `std::string`) and FixedString depending on the specified column type. 
+
 ### Architecture
+
+![](https://i.imgur.com/etTaw1r.jpg)
