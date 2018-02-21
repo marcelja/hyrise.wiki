@@ -8,17 +8,17 @@ If the string exceeds this maximum short string length the content of the string
 
 ### Our solution
 
-We created a new data type called `FixedString`. It stores a string as a sequence of chars. In order to insert FixedStrings into a dictionary column, we introduced a wrapper (namely `ValueVector`) for `pmr_vector`. A ValueVector differentiates between regular C++ data types (such as `float`, `std::string`) and FixedString depending on the specified column type.
+We created a new data type called `FixedString`. It stores a string as a sequence of chars. In order to insert `FixedStrings` into a dictionary column, we introduced a wrapper (namely `ValueVector`) for `pmr_vector`. A `ValueVector` differentiates between regular C++ data types (such as `float`, `std::string`) and `FixedString` depending on the specified column type.
 
-As soon as we have a regular column type, the ValueVector forwards the method calls to the pmr_vector. In case we want to store FixedStrings, it turns out to be more difficult. All string values of a column are stored as a vector of chars. The longest string within the column determines the string length of the FixedString. If a value is smaller than that, we fill the space with null bytes. Our ValueVector class provides the interface in such a way, that we can apply regular operations like iterating, inserting and searching values etc. on the char vector.
+As soon as we have a regular column type, the `ValueVector` forwards the method calls to the `pmr_vector`. In case we want to store `FixedStrings`, it turns out to be more difficult. All string values of a column are stored as a vector of chars. The longest string within the column determines the string length of the `FixedString`. If a value is smaller than that, we fill the space with null bytes. Our `ValueVector` class provides the interface in such a way, that we can apply regular operations like iterating, inserting and searching values etc. on the char vector.
 
-The decision when to use ValueVector<std::string> or ValueVector<FixedString> will be made, when compressing a ValueColumn to a DictionaryColumn. If the column contains of heavily different string lengths ValueVector<std::string> is preferred, since it saves memory.
+The decision when to use `ValueVector<std::string>` or `ValueVector<FixedString>` will be made, when compressing a `ValueColumn` to a `DictionaryColumn`. If the column contains of heavily different string lengths `ValueVector<std::string>` is preferred, since it saves memory.
 
-Currently, only a DictionaryColumn can have an underlying ValueVector. Hence, FixedStrings are only supported for this type of column. The integration of the ValueVector in ValueColumns is not in the scope of the DYODB seminar and can be considered as future work accordingly.
+Currently, only a `DictionaryColumn` can have an underlying `ValueVector`. Hence, `FixedStrings` are only supported for this type of column. The integration of the `ValueVector` in `ValueColumn` is not in the scope of the DYODB seminar and can be considered as future work accordingly.
 
 ### Architecture
 
-As depicted in Fig. 1 the ValueVector is hierarchically located between the DictionaryColumn and the pmr_vector.
+As depicted in Fig. 1 the `ValueVector` is hierarchically located between the `DictionaryColumn` and the `pmr_vector`.
 
 ![Fig. 1](https://i.imgur.com/etTaw1r.jpg)
 
