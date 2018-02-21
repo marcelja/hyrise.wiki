@@ -2,5 +2,9 @@
 
 ### Motivation
 
-Columns in enterprise tables often consist of many short string values. C++ implementations like clang and gcc are using small string optimization (SSO). Short strings with a specific maximum length (e.g. 15 in gcc>=5 or 22 in clang) can be stored directly in the string object. The content of the string gets allocated in the heap if the string exceeds this maximum short string length. The string object then has a pointer to the address in the heap. More information about how this works with different compilers can be found [here](https://shaharmike.com/cpp/std-string/).
+Columns in enterprise tables often consist of many short string values. C++ implementations like clang and gcc are using small string optimization (SSO). Short strings with a specific maximum length (e.g. 15 in gcc>=5 or 22 in clang) can be stored directly in the string object on the stack. The amount of memory allocated is always the specific maximum length regardless of the actual string length.
+If the string exceeds this maximum short string length the content of the string will be stored on the heap. The string object then has a pointer to the address in the heap. More information about how this works with different compilers can be found [here](https://shaharmike.com/cpp/std-string/).
 
+### Our solution
+
+### Architecture
