@@ -12,6 +12,8 @@ We created a new data type called `FixedString`. It stores a string as a sequenc
 
 As soon as we have a regular column type, the ValueVector forwards the method calls to the pmr_vector. Otherwise, 
 
+Currently, only a DictionaryColumn can have an underlying ValueVector. Hence, FixedStrings are only supported for this type of column. The integration of the ValueVector in ValueColumns is not in the scope of the DYODB seminar and can be considered as future work accordingly.
+
 ### Architecture
 
 As depicted in Fig. 1 the ValueVector is hierarchically located between the DictionaryColumn and the pmr_vector.
